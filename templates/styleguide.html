@@ -111,6 +111,13 @@ end" filename="lib/my_app/blog/post.ex" line_numbers={true} highlight="3-5" /> }
           {%- endfor %}
         </ul>
       {% </ui.paginated> %}
+      {% <ui.carousel previous="Previous examples" next="Next examples"> %}
+        <ul class="cards cards--wide">
+          {%- for i in range(start=1, end=8) %}
+            {{ <ui.card title={"Carousel item " ~ i} href="#cards-and-pagination" image="https://i.ytimg.com/vi/4dzZ44-xVds/hqdefault.jpg" text="Three to a screenful on wide screens." /> }}
+          {%- endfor %}
+        </ul>
+      {% </ui.carousel> %}
     </div>
   {% </ui.section> %}
 
@@ -130,4 +137,5 @@ end" filename="lib/my_app/blog/post.ex" line_numbers={true} highlight="3-5" /> }
 
 {% block scripts %}
   <script type="module" src="{{ get_url(path='js/paginate.js', cachebust=true) }}"></script>
+  <script type="module" src="{{ get_url(path='js/carousel.js', cachebust=true) }}"></script>
 {% endblock %}

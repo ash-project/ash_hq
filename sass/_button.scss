@@ -45,9 +45,16 @@
       transform: translateY(1px);
     }
 
-    &:disabled {
+    &:disabled,
+    &[aria-disabled="true"] {
       opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    /* Disabled but still focusable, so a step button keeps focus when it reaches the end (see
+       static/js/paginate.js). It can't be pressed, or hovered. */
+    &[aria-disabled="true"] {
+      pointer-events: none;
     }
 
     /* Arrows nudge in the direction they point */

@@ -1,0 +1,23 @@
+{#
+  A list that scrolls sideways, a few items at a time, such as the home page's featured videos.
+  Wrap the list (a <ul>, without .grid) in it:
+
+    {% <ui.carousel previous="Previous videos" next="Next videos"> %}
+      <ul class="cards cards--wide">…</ul>
+    {% </ui.carousel> %}
+
+  The list scrolls by touch, trackpad or scrollbar, and tabbing through its links scrolls each into
+  view. static/js/carousel.js adds previous and next buttons for everyone else; without the script
+  they stay hidden. It never moves by itself.
+
+  previous, next: the buttons' accessible names, as they only show an arrow
+#}
+{% component ui.carousel(previous: string = "Previous", next: string = "Next") %}
+  <div class="carousel" data-carousel>
+    {{ body }}
+    <div class="carousel__nav" data-carousel-nav hidden>
+      {{ <ui.button variant="secondary" size="sm" icon="arrow-left" label={previous} data_carousel_previous="" /> }}
+      {{ <ui.button variant="secondary" size="sm" icon="arrow-right" label={next} data_carousel_next="" /> }}
+    </div>
+  </div>
+{%- endcomponent ui.carousel %}

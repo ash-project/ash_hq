@@ -1,0 +1,39 @@
+/* A list that scrolls sideways (templates/components/carousel.html, static/js/carousel.js). Three
+   items fill the width on wide screens; each is at least the list's --min wide (from .cards), so on
+   small screens the next one peeks in, showing there's more. */
+@layer components {
+  .carousel {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .carousel > ul {
+    --gap: var(--space-8);
+    /* Room for the focus outline (2px, offset 2px), which the scrolling list would clip, taken
+       back with a negative margin so the items still line up with the rest of the page */
+    --clear: var(--space-2);
+
+    display: grid;
+    grid-auto-columns: min(100%, max(var(--min, 240px), (100% - 2 * var(--gap)) / 3));
+    grid-auto-flow: column;
+    gap: var(--gap);
+    margin: calc(-1 * var(--clear));
+    padding: var(--clear);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--clear);
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-width: thin;
+
+    > li {
+      scroll-snap-align: start;
+    }
+  }
+
+  .carousel__nav {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-end;
+  }
+}

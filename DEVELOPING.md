@@ -79,7 +79,9 @@ Components are in `templates/components/`, one per file, each documented at the 
 | `ui.card` | A set to browse: articles, channels, packages (`compact`), videos (with an `image`, the thumbnail). Goes in a `<ul class="cards grid">`. |
 | `ui.person` | People, linking to their GitHub profile. Goes in a `<ul class="people grid">`. |
 | `ui.contributor_of_the_month` | A contributor of the month, as a list row linking to their certificate |
+| `ui.video_card` | A video from `data/media.toml`, as a card with its thumbnail and month, linking to it in the YouTube playlist |
 | `ui.paginated` | Wraps a long list to split it into pages (the Media page's videos). Without JavaScript the whole list shows. |
+| `ui.carousel` | Wraps a list (without `.grid`) to scroll it sideways, three items at a time (the home page's featured videos). Never moves by itself. Without JavaScript it still scrolls, with no buttons. |
 
 Linked rows, cards and person tiles are clickable as a whole, but only their title is the link (`.stretched-link`), so screen readers announce a short link name.
 
@@ -156,6 +158,7 @@ Small modules in `static/js/`, loaded only by the pages that need them, with no 
 | `tabs.js` | Tabs and the feature tour's steps |
 | `filter-list.js` | Filtering a list as you type (the Ecosystem page) |
 | `paginate.js` | Splitting a list into pages (`ui.paginated`) |
+| `carousel.js` | A carousel's previous and next buttons (`ui.carousel`) |
 | `installer.js` | The Installer page's options, using `installer-command.js` to build the command |
 
 Pages must work without JavaScript: anything a script adds is hidden until the script runs (the `hidden` attribute, removed by the script), and content is always in the HTML.
@@ -223,7 +226,7 @@ The newest is featured on the Community page. For the certificate's link preview
 
 | To change | Edit |
 |---|---|
-| Media page articles, podcasts and videos (see [Videos](#videos)) | `data/media.toml` |
+| Media page articles, podcasts and videos (see [Videos](#videos); those marked `featured` are also on the home page) | `data/media.toml` |
 | Ecosystem packages (the first eight are on the home page) | `data/ecosystem.toml` |
 | Customer logos | `data/logos.toml`, with the image in `static/images/` |
 | Community channels and core team | `data/community.toml` |
@@ -234,7 +237,7 @@ The newest is featured on the Community page. For the certificate's link preview
 
 ### Videos
 
-The Media page lists a selection of the videos in the YouTube playlist, from `videos` in `data/media.toml`. To add one, give its title as published, its ID (from `youtube.com/watch?v=<id>`) and the day it was uploaded. The page shows them in the order they're listed, and takes each thumbnail from YouTube by the ID.
+The Media page lists a selection of the videos in the YouTube playlist, from `videos` in `data/media.toml`. To add one, give its title as published, its ID (from `youtube.com/watch?v=<id>`) and the day it was uploaded. The page shows them in the order they're listed, and takes each thumbnail from YouTube by the ID. Add `featured = true` to show one on the home page too, in the same order.
 
 ### Syntax highlighting
 
@@ -254,6 +257,7 @@ Zola 0.23 uses Tera 2, which differs from Tera 1 and from most examples online. 
 - **A backslash in a string literal starts an escape:** write `\\` for one.
 - **Components are hermetic:** they only see their arguments. Use an implicit parameter (`@config`) for site config.
 - There's no `slice` filter; use `loop.index` in a `for` loop instead.
+- There's no `filter` filter either; check inside the loop instead. A key only some entries have needs `is defined` first: `{% if video.featured is defined and video.featured %}`.
 
 ## Edge functions and redirects
 

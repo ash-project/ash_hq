@@ -1,0 +1,15 @@
+{#
+  A video from `videos` in data/media.toml, as a card: its thumbnail, the month it was published
+  and its title, linking to it on YouTube in the playlist, so YouTube plays the rest after it.
+
+    {%- set media = load_data(path="data/media.toml") %}
+    <ul class="cards cards--wide grid">
+      {%- for video in media.videos %}
+        {{ <ui.video_card video={video} playlist={media.youtube_playlist} /> }}
+      {%- endfor %}
+    </ul>
+#}
+{% component ui.video_card(video: map, playlist: string) %}
+  {%- set date = <ui.eyebrow text={video.published | date(format="%B %Y")} /> -%}
+  {{ <ui.card title={video.title} href={"https://www.youtube.com/watch?v=" ~ video.id ~ "&list=" ~ playlist} image={"https://i.ytimg.com/vi/" ~ video.id ~ "/hqdefault.jpg"} eyebrow={date} /> }}
+{%- endcomponent ui.video_card %}

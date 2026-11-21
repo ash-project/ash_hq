@@ -13,12 +13,6 @@
     justify-content: space-between;
     padding-top: var(--space-7);
     border-top: 1px solid var(--border-subtle);
-
-    [aria-disabled="true"] {
-      opacity: 0.5;
-      cursor: default;
-      pointer-events: none;
-    }
   }
 
   .pagination__pages {

@@ -2,10 +2,12 @@
 
 {#-
   The home page. The feature tour is in data/tour.toml, packages in data/ecosystem.toml (the first
-  eight are shown here), and the customer logos in data/logos.toml.
+  eight are shown here), videos in data/media.toml (those marked `featured` are shown here), and
+  the customer logos in data/logos.toml.
 #}
 {% block content %}
   {%- set ecosystem = load_data(path="data/ecosystem.toml") %}
+  {%- set media = load_data(path="data/media.toml") %}
   {%- set customers = load_data(path="data/logos.toml") %}
 
   {% <ui.section class="home-hero"> %}
@@ -62,6 +64,19 @@
     </ul>
   {% </ui.section> %}
 
+  {%- set all_videos = <ui.button text="All videos" href="/media/#youtube" variant="link" icon_right="arrow-right" /> %}
+  {% <ui.section title="Featured Videos" description="Talks, demos and deep dives from the Ash team and community." actions={all_videos}> %}
+    {% <ui.carousel previous="Previous videos" next="Next videos"> %}
+      <ul class="cards cards--wide">
+        {%- for video in media.videos %}
+          {%- if video.featured is defined and video.featured %}
+            {{ <ui.video_card video={video} playlist={media.youtube_playlist} /> }}
+          {%- endif %}
+        {%- endfor %}
+      </ul>
+    {% </ui.carousel> %}
+  {% </ui.section> %}
+
   {%- set eef_actions %}
     {{ <ui.button text="Donate to the EEF" href="https://www.every.org/erlang-ecosystem-foundation-inc" variant="secondary" icon_right="arrow-up-right" /> }}
     {{ <ui.button text="Become a Member" href="https://members.erlef.org/join-us" variant="ghost" icon_right="arrow-up-right" /> }}
@@ -98,4 +113,5 @@
 
 {% block scripts %}
   <script type="module" src="{{ get_url(path='js/tabs.js', cachebust=true) }}"></script>
+  <script type="module" src="{{ get_url(path='js/carousel.js', cachebust=true) }}"></script>
 {% endblock %}
