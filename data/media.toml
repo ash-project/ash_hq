@@ -168,17 +168,16 @@ id = "xejfNsxjK3o"
 published = 2026-06-21
 featured = true
 
-# Temporarily removed until Conor grants permission to use/feature them
-# [[videos]]
-# title = "Grant Access with One String: Dynamic Permissions in AshGrant"
-# id = "RL0g5wzf3UY"
-# published = 2026-11-18
-#
-# [[videos]]
-# title = "Adding Time to Your Ash Resources: 10 Workflow Generators"
-# id = "9eeKUQBKBZo"
-# published = 2026-11-10
-# featured = true
+[[videos]]
+title = "Grant Access with One String: Dynamic Permissions in AshGrant"
+id = "RL0g5wzf3UY"
+published = 2026-11-18
+
+[[videos]]
+title = "Adding Time to Your Ash Resources: 10 Workflow Generators"
+id = "9eeKUQBKBZo"
+published = 2026-11-10
+featured = true
 
 [[videos]]
 title = "Ash Framework: Declarative Elixir Web Apps • Rebecca Le, Zach Daniel & C. Alexander • GOTO 2026"
