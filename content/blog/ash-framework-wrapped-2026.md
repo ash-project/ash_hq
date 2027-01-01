@@ -11,15 +11,11 @@ tags = ["ash", "community"]
 og_image = "images/blog/ash-framework-wrapped-2026/og.png"
 +++
 
-Spotify gets to do one of these every year, so why can't we?
-
-I went and pulled the numbers for 2026 from GitHub, Hex, YouTube and a few other places, across every public `ash-project` repo plus [AshAuthentication](https://github.com/team-alembic/ash_authentication) and [AshAuthenticationPhoenix](https://github.com/team-alembic/ash_authentication_phoenix). Let's dive in!
-
 {{ <ui.stats items={[["1,486", "pull requests merged, not counting bots"], ["298", "people who got one merged"], ["526", "releases to Hex"], ["96", "new packages from the community"]]} /> }}
 
 ## 198 first-timers
 
-Of the 298 people who had a pull request merged this year, 198 had never had one merged in any of these repos before. That's two thirds of them! In 2025 we had 277 contributors, and in 2024 it was 184.
+Of the 298 people who had a pull request merged this year, 198 had never had one merged in any of our repos before. That's two thirds of them! In 2025 we had 277 contributors, and in 2024 it was 184.
 
 We also closed 890 issues and only 722 were opened, so the backlog actually *shrank*. I don't expect to be able to say that every year 😅
 
