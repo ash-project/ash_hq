@@ -151,11 +151,14 @@ defmodule MyAppWeb.McpAnalytics do
 
   def handle_event(_event, %{duration: duration}, %{actor: %{id: user_id}} = metadata, _config) do
     intent = metadata.arguments["context"]
+    meta = metadata.request_meta || %{}
 
     PostHog.bare_capture("$mcp_tool_call", user_id, %{
       "$mcp_source" => "posthog_mcp_analytics",
       "$mcp_server_name" => "MyApp",
       "$mcp_tool_name" => metadata.tool_name,
+      "$mcp_client_name" => get_in(meta, ["io.modelcontextprotocol/clientInfo", "name"]),
+      "$mcp_protocol_version" => meta["io.modelcontextprotocol/protocolVersion"],
       "$mcp_intent" => intent,
       "$mcp_intent_source" => if(intent, do: "context_parameter"),
       "$mcp_is_error" => metadata.is_error,
@@ -187,7 +190,15 @@ forward "/", AshAi.Mcp.Router,
   tool_argument_transformer: &MyAppWeb.McpAnalytics.take_context/3
 ```
 
-Because the events use PostHog's own names (`$mcp_tool_call`, `$mcp_intent` and friends), their MCP Analytics views just work. The [event reference](https://posthog.com/docs/mcp-analytics/events) lists everything else you can send: client names and versions, error types and messages, the model, and so on.
+Because the events use PostHog's own names (`$mcp_tool_call`, `$mcp_intent` and friends), their MCP Analytics views just work. The [event reference](https://posthog.com/docs/mcp-analytics/events) lists everything else you can send: client versions, error types and messages, the model, and so on.
+
+### Protocol versions and sessions
+
+The `2026-07-28` revision of the MCP spec removed the `initialize` handshake and protocol sessions. Each request now says which revision it uses and which client sent it, in its `_meta`, which AshAi hands to the telemetry handler as `request_meta`. That's where the client name and protocol version in the handler above come from. Claude Code already uses this revision.
+
+That has two consequences for analytics. First, these clients never send `initialize`, so you won't get a `$mcp_initialize` event when they start a session. If you record one from a plug for older clients, only record it for a handshake your server actually answered, as PostHog's spec asks. Second, there's no session id, so `metadata.session_id` is `nil` and each call is its own session in PostHog. PostHog's own SDKs behave the same way, and offer an optional conversation id argument for grouping calls together.
+
+On older revisions, the client only sends its name and version in `initialize`, and sends its protocol version in the `MCP-Protocol-Version` header after that. A plug in front of the router can read the header and pass it to the handler through the Ash context (`Ash.PlugHelpers.update_context/2`), which AshAi includes in the metadata as `context`. I also record PostHog's `$mcp_tools_list` event from that plug, by reading the response in a `Plug.Conn.register_before_send/2` callback, so I can see which tools agents are shown but never call.
 
 ## Caution: Be careful with what you record 
 
