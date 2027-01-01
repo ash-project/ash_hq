@@ -98,7 +98,7 @@ If there's one thing you do after reading this, make it `mix deps.update --all`.
 
 ## On stage
 
-The highlight for me was [AshConf](https://luma.com/wz4z0iz6), on October 3rd in Varberg, Sweden, right after Goatmire. It was a full day of Ash, with 69 people and seven talks. And you can watch all of them:
+The highlight for me was [AshConf](https://luma.com/wz4z0iz6), on October 3rd in Varberg, Sweden, right after Goatmire. It was a full day of Ash, with almost a hundred people and seven talks. And you can watch all of them:
 
 - [Adoption of Ash in a Mature & Complex Codebase](https://www.youtube.com/watch?v=HNEDyKY1Gcs), the keynote, by Alykhan Jetha
 - [When Time Meets State](https://www.youtube.com/watch?v=KhIuEShKUgA) by Conor Sinclair
