@@ -1,0 +1,42 @@
+/* Horizontal bars for one series, in an article (templates/components/bar-chart.html) */
+@layer components {
+  .prose .bar-chart {
+    caption {
+      padding-bottom: var(--space-4);
+      text-align: left;
+      color: var(--text-muted);
+    }
+
+    tbody th,
+    td {
+      padding: var(--space-2) 0;
+      border: 0;
+      vertical-align: middle;
+    }
+
+    tbody th {
+      width: 1%;
+      padding-right: var(--space-5);
+      font-weight: var(--fw-regular);
+      white-space: nowrap;
+      color: var(--text-body);
+    }
+  }
+
+  .bar-chart__value {
+    display: grid;
+    grid-template-columns: 1fr 3ch;
+    gap: var(--space-4);
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--text-strong);
+  }
+
+  .bar-chart__bar {
+    display: block;
+    width: 100%;
+    height: 14px;
+    fill: var(--accent);
+  }
+}

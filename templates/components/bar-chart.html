@@ -1,0 +1,25 @@
+{#
+  Horizontal bars for one series, in an article. It's a table, so it reads as one without the
+  bars, and every value is shown. Works in Markdown content.
+
+    {{ <ui.bar_chart caption="Pull requests merged each month" label="Month" unit="Pull requests"
+       max={211} rows={[["January", 88], ["February", 129]]} /> }}
+
+  caption: what the chart shows
+  label:   the heading of the names' column, for screen readers
+  unit:    the heading of the values' column, for screen readers
+  max:     the value that fills the width: usually the largest
+  rows:    [name, value] pairs
+#}
+{#- Trimmed at the start, and without blank lines: Markdown ends an HTML block at a blank line #}
+{% component ui.bar_chart(caption: string, label: string, unit: string, max: integer, rows: array) -%}
+<table class="bar-chart">
+<caption>{{ caption }}</caption>
+<thead class="visually-hidden"><tr><th scope="col">{{ label }}</th><th scope="col">{{ unit }}</th></tr></thead>
+<tbody>
+{%- for row in rows %}
+<tr><th scope="row">{{ row[0] }}</th><td><span class="bar-chart__value"><svg class="bar-chart__bar" aria-hidden="true"><rect width="{{ row[1] * 100 / max }}%" height="100%" /></svg>{{ row[1] }}</span></td></tr>
+{%- endfor %}
+</tbody>
+</table>
+{%- endcomponent ui.bar_chart %}

@@ -1,0 +1,28 @@
+/* A row of headline numbers in an article (templates/components/stats.html) */
+@layer components {
+  .prose .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 42%), 1fr));
+    gap: var(--space-7) var(--space-6);
+    padding: var(--space-7) 0;
+    border-block: 1px solid var(--border-subtle);
+    list-style: none;
+  }
+
+  .stats__item {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .prose .stats__number {
+    font: var(--type-display);
+    letter-spacing: var(--ls-display);
+    color: var(--accent-text);
+  }
+
+  .stats__label {
+    font: var(--type-small);
+    color: var(--text-muted);
+  }
+}

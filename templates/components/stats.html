@@ -1,0 +1,15 @@
+{#
+  A row of headline numbers in an article. Works in Markdown content.
+
+    {{ <ui.stats items={[["1,486", "pull requests merged"], ["298", "contributors"]]} /> }}
+
+  items: [number, label] pairs, both strings
+#}
+{#- Trimmed at the start, and without blank lines: Markdown ends an HTML block at a blank line #}
+{% component ui.stats(items: array) -%}
+<ul class="stats">
+{%- for item in items %}
+<li class="stats__item"><strong class="stats__number">{{ item[0] }}</strong> <span class="stats__label">{{ item[1] }}</span></li>
+{%- endfor %}
+</ul>
+{%- endcomponent ui.stats %}

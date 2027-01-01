@@ -103,6 +103,8 @@ Only some new-tab links show an arrow (`arrow-up-right`): where leaving the site
 |---|---|
 | `ui.callout` | A note, tip or warning in an article. At most one or two per article. |
 | `ui.figure` | An image in an article that's linked, captioned or `small` (covers, logos) |
+| `ui.stats` | A row of headline numbers in an article |
+| `ui.bar_chart` | Horizontal bars for one series in an article. It's a table, so every value is readable without the bars. |
 | `ui.code_block` | Highlighted code from a template, with a filename, line numbers and highlighted lines |
 | `ui.terminal` | A shell command |
 | `ui.video` | A YouTube video or playlist to watch on the page, from youtube-nocookie.com. For several videos, use cards linking to YouTube instead: each embed loads YouTube's player. |
